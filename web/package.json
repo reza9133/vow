@@ -1,0 +1,1 @@
+{"name":"vow","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@fontsource/libre-caslon-text":"^5","@fontsource/source-sans-3":"^5","genlayer-js":"2.2.1","react":"18.3.1","react-dom":"18.3.1","three":"0.170.0"},"devDependencies":{"@vitejs/plugin-react":"^4.3","vite":"^6.0"}}

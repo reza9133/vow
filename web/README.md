@@ -1,0 +1,12 @@
+# Vow
+
+React + Vite + three.js frontend for the Vow contract `0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E` on GenLayer Studionet.
+
+## Local
+`npm install && npm run dev`
+
+## Cloudflare Pages
+- From Git: Workers & Pages > Create > Pages > connect the repository. Framework preset Vite, build command `npm run build`, output directory `dist`. If this folder is inside the repository, set it as the root directory.
+- Direct upload: create a Pages project with "Upload assets" and drop `vow-dist.zip`.
+
+Routes use the URL hash, so no redirect rules are needed. The demo video was recorded with sample data and a simulated wallet.
