@@ -2,6 +2,8 @@
 
 React + Vite + three.js frontend for the Vow contract `0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E` on GenLayer Studionet.
 
+Node 22 or 24. `.node-version` is set to 24.
+
 ## Local
 `npm install && npm run dev`
 
@@ -10,3 +12,5 @@ React + Vite + three.js frontend for the Vow contract `0x3B1929Ab099C00Ca71BA0b2
 - Direct upload: create a Pages project with "Upload assets" and drop `vow-dist.zip`.
 
 Routes use the URL hash, so no redirect rules are needed. The demo video was recorded with sample data and a simulated wallet.
+
+Studionet requires a fee deposit on every write; `src/lib.js` estimates it. `node fee.test.mjs` checks this offline with a fake RPC.

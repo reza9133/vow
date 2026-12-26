@@ -27,7 +27,7 @@ export default function App(){
  const pick=()=>setModal({pick:true});
  async function send(f,args=[],value=0n){if(!account){pick();return}
   try{if(await readChain(w.provider)!==CHAIN&&await switchNet(w.provider)!==CHAIN)return;
-   setModal({f});await api.write(f,args,value,h=>setModal(m=>m&&{...m,h}),account,w.provider);setModal(null);toast(f+' accepted');setNonce(n=>n+1);return true}
+   setModal({f});await api.write(f,args,value,h=>setModal(m=>m&&{...m,h}),account,w.provider);setModal(null);toast('Transaction confirmed: '+f+'. Check the result on the page.');setNonce(n=>n+1);return true}
   catch(e){setModal(null);toast(e.shortMessage||e.message)}}
  const [,name='',id='']=hash.split('/'),key=PAGES[name]?name:'',Page=PAGES[key];
  return <Ctx.Provider value={{account,send,toast,pick,nonce,refresh:()=>setNonce(n=>n+1)}}>

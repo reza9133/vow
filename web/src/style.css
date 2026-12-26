@@ -30,3 +30,4 @@ article.edge{color:var(--ink);border-left:5px solid var(--ok)}article.accused{bo
 @media(max-width:860px){.hero,.split,.docs{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.band{grid-template-columns:1fr 1fr}.toc{position:static}.scene{height:360px}header{position:static}}
 dialog{margin:auto}
 @media(max-width:860px){header nav{order:3;flex-basis:100%}#wallet{margin-left:auto}}
+.band.two{grid-template-columns:1fr 1fr}.band.two code{word-break:break-all}@media(max-width:860px){.band.two{grid-template-columns:1fr}}

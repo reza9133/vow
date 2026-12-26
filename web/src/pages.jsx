@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {api,RPC,gen,wei,date,now} from './lib';
+import {api,rpc,gen,wei,date,now} from './lib';
 import {useApp,useLoad,useNow,Wait,Tag} from './ui';
 import Scene from './Scene';
 import docs from './docs.html?raw';
@@ -27,7 +27,7 @@ export function Create(){const {account,send,toast}=useApp(),[sum,setSum]=useSta
   if(b<10n**15n||s<10n**14n||s>b)throw Error('Check the bond and stake limits');if(n<c)throw Error('Notice window cannot be shorter than cure window');
   if(account&&BigInt(await api.read('get_available_credit',[account]))<b*BigInt(l.length))throw Error('Not enough credit. Deposit on the Account page first.');
   if(await send('create_vow',[v.id,v.title,v.url,l.join('\n'),b,s,BigInt(c),BigInt(n),BigInt(t)]))location.hash='/vow/'+v.id}catch(x){toast(x.message)}}
- return <><h1>Create a vow</h1><form id="f" className="cert" onSubmit={submit} onInput={e=>{try{const [v,l]=read(e.currentTarget);setSum({n:l.length,total:gen(wei(v.bond)*BigInt(l.length))})}catch{}}}>
+ return <><h1>Create a vow</h1><p>First time? <a href="#/docs">Read the step-by-step guide</a>.</p><form id="f" className="cert" onSubmit={submit} onInput={e=>{try{const [v,l]=read(e.currentTarget);setSum({n:l.length,total:gen(wei(v.bond)*BigInt(l.length))})}catch{}}}>
   <Field label="Vow id (lowercase, digits, hyphens)" name="id" pattern="[a-z0-9][a-z0-9\-]{2,39}"/><Field label="Title" name="title" minLength="3" maxLength="80"/><Field label="Public https page" name="url" type="url" pattern="https://.*" maxLength="200"/>
   <label>Promises, one per line (1 to 5, each 15 to 240 characters)<textarea name="p" rows="5" required/></label>
   <div className="grid"><Field label="Bond per promise (GEN, min 0.001)" name="bond" defaultValue="0.01"/><Field label="Challenge stake (GEN, up to bond)" name="stake" defaultValue="0.001"/><Field label="Cure window (minutes, min 2)" name="cure" type="number" min="2" max="43200" defaultValue="60"/><Field label="Notice window (minutes, at least cure)" name="notice" type="number" min="2" max="43200" defaultValue="1440"/><Field label="Term (days)" name="term" type="number" min="0.007" max="365" step="any" defaultValue="30"/></div>
@@ -37,7 +37,7 @@ export function Vow({id}){const {account,send,toast}=useApp(),[text,setText]=use
  const v=s.d,me=account.toLowerCase()===v.author.toLowerCase(),t=now(),on=v.status==='live'&&t<Number(v.expires_at);
  const B=(f,l,n)=><button className="btn" data-f={f} onClick={async()=>{const a=[v.vow_id];if(n)a.push(BigInt(n));if(f==='amend')a.push(text[n]||'');
   try{if(f==='challenge'&&account&&BigInt(await api.read('get_available_credit',[account]))<BigInt(v.challenge_stake_wei))return toast('Deposit credit for the stake on the Account page first')}catch(e){return toast(e.message)}send(f,a)}}>{l}</button>;
- return <><section className="split"><div className="cert"><Tag s={v.status}/><h1>{v.title}</h1><p><a href={v.url} target="_blank" rel="noopener">{v.url}</a></p><p>Author <code>{v.author}</code></p><p>Bonded {gen(bonded(v))}. Stake to challenge {gen(v.challenge_stake_wei)}. Cure {Number(v.cure_window)/60} min, notice {Number(v.notice_window)/60} min.</p><p>{on?<>Ends in <b>{left(v.expires_at)}</b></>:<>Expires: {date(v.expires_at)}</>}</p>{v.note&&<p className="broken">Activation failed: {v.note}</p>}
+ return <><section className="split"><div className="cert"><Tag s={v.status}/><h1>{v.title}</h1><p><a href={v.url} target="_blank" rel="noopener">{v.url}</a></p><p>Author <code>{v.author}</code></p><p>Bonded {gen(bonded(v))}. Stake to challenge {gen(v.challenge_stake_wei)}. Cure {Number(v.cure_window)/60} min, notice {Number(v.notice_window)/60} min.</p><p>{on?<>Ends in <b>{left(v.expires_at)}</b></>:<>Expires: {date(v.expires_at)}</>}</p>{v.note&&<p className="broken">Activation failed. {v.note.startsWith('not_on_page')?'Not stated on the page: promise '+v.note.split(':')[1]:{page_unreadable:'The page could not be loaded.',text_addresses_the_judges:'Some text addresses the judges.'}[v.note]||v.note}</p>}
    {me&&v.status==='draft'&&<>{B('activate','Activate')} {B('cancel_vow','Cancel draft')}</>}{me&&v.status==='live'&&!on&&!Number(v.open_cases)&&B('reclaim','Reclaim bonds')}</div>
   <Scene items={v.promises} onPick={n=>document.getElementById('p'+n)?.scrollIntoView({behavior:'smooth',block:'center'})}/></section>
   {v.promises.map(p=>{const pend=p.pending_text&&t>=Number(p.pending_at),n=p.number;return <article id={'p'+n} className={'card edge '+p.status} key={n}><Tag s={p.status}/> Promise {n}, bond {gen(p.bond_wei)}<h3>{pend?p.pending_text:p.text}</h3>
@@ -45,14 +45,15 @@ export function Vow({id}){const {account,send,toast}=useApp(),[text,setText]=use
    {p.status==='accused'&&<><p>Found {p.finding}. Charged wording: {p.charged_text}</p>{t>=Number(p.cure_until)?B('settle','Settle case',n):<p>Cure window ends in <b>{left(p.cure_until)}</b></p>}</>}
    {on&&p.status==='standing'&&(me?<><label>New wording<input minLength="15" maxLength="240" value={text[n]||''} onChange={e=>setText({...text,[n]:e.target.value})}/></label>{B('amend','Amend',n)}</>:B('challenge','Challenge this promise',n))}</article>})}</>}
 export function Account(){const {account,send,pick,toast,refresh}=useApp();
- const faucet=async()=>{try{const r=await (await fetch(RPC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'sim_fundAccount',params:[account,1e18]})})).json();if(r.error)throw Error(r.error.message);toast('1 test GEN sent to your wallet');refresh()}catch(e){toast('Faucet failed: '+e.message)}};
- const s=useLoad(async()=>account?api.read('get_available_credit',[account]):0n,'acc'+account);
+ const faucet=async()=>{try{await rpc('sim_fundAccount',[account,5e18]);toast('5 test GEN sent to your wallet');refresh()}catch(e){toast('Faucet failed: '+e.message)}};
+ const s=useLoad(async()=>account?Promise.all([api.read('get_available_credit',[account]),rpc('eth_getBalance',[account,'latest']).then(BigInt)]):[0n,0n],'acc'+account);
  if(!account)return <><h1>Account</h1><div className="cert"><p>Connect a wallet to see your credit.</p><button className="btn" onClick={pick}>Connect wallet</button></div></>;
- if(s.d===undefined)return <Wait s={s}/>;
- return <><h1>Account</h1><div className="band one"><div>Available credit<b>{gen(s.d)}</b><code>{account}</code></div></div>
-  <p><button className="btn alt" onClick={faucet}>Get 1 test GEN (Studionet)</button></p>
-  <form id="d" className="card" onSubmit={e=>{e.preventDefault();try{const a=wei(e.currentTarget.elements.amt.value);if(!a)throw Error('Deposit must be positive');send('deposit',[],a)}catch(x){toast(x.message)}}}><Field label="Deposit (GEN)" name="amt" defaultValue="0.05"/><button className="btn">Deposit</button></form>
-  <button className="btn alt" onClick={()=>BigInt(s.d)?send('withdraw'):toast('No available credit')}>Withdraw all credit</button></>}
+ if(!s.d)return <Wait s={s}/>;
+ const [credit,balance]=s.d;
+ return <><h1>Account</h1><div className="band two"><div>Wallet balance<b>{gen(balance)}</b><code>{account}</code></div><div>Credit inside the Vow contract<b>{gen(credit)}</b>Deposit moves GEN from your wallet to here.</div></div>
+  <p><button className="btn alt" onClick={faucet}>Get 5 test GEN (Studionet)</button></p>
+  <form id="d" className="card" onSubmit={e=>{e.preventDefault();try{const a=wei(e.currentTarget.elements.amt.value);if(!a)throw Error('Deposit must be positive');send('deposit',[],a)}catch(x){toast(x.message)}}}><Field label="Deposit (GEN)" name="amt" defaultValue="0.05"/><p>Every transaction also holds a fee deposit from your wallet. The unused part is refunded.</p><button className="btn">Deposit</button></form>
+  <button className="btn alt" onClick={()=>BigInt(credit)?send('withdraw'):toast('No available credit')}>Withdraw all credit</button></>}
 export function Docs(){const ref=useRef(),[h,setH]=useState([]);useEffect(()=>setH([...ref.current.querySelectorAll('h2')]),[]);
  return <div className="docs"><nav className="toc">{h.map(x=><button key={x.textContent} onClick={()=>x.scrollIntoView({behavior:'smooth'})}>{x.textContent}</button>)}</nav><div ref={ref} dangerouslySetInnerHTML={{__html:docs}}/></div>}
 export function Demo(){const ref=useRef(),[ch,setCh]=useState([]);
