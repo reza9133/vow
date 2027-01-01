@@ -1,6 +1,6 @@
 import {createClient} from 'genlayer-js';
 import {studionet} from 'genlayer-js/chains';
-export const ADDR='0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E', EXP='https://explorer-studio.genlayer.com', CHAIN='0xf22f', RPC='https://studio.genlayer.com/api';
+export const ADDR='0xEcad69c16e010801732377278c4A2fe6b4885D53', EXP='https://explorer-studio.genlayer.com', CHAIN='0xf22f', RPC='https://studio.genlayer.com/api';
 export const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 export const short=a=>a.slice(0,6)+'…'+a.slice(-4), now=()=>Date.now()/1000, date=t=>Number(t)?new Date(Number(t)*1000).toLocaleString():'Not yet';
 export const gen=w=>{const s=BigInt(w).toString().padStart(19,'0'),f=s.slice(-18).replace(/0+$/,'');return s.slice(0,-18)+(f?'.'+f:'')+' GEN'};

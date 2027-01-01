@@ -1,0 +1,756 @@
+{
+  "started": "2027-01-01T06:33:28Z",
+  "finished": "2027-01-01T07:29:26Z",
+  "contract": "0xEcad69c16e010801732377278c4A2fe6b4885D53",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.8.0-1073-azure-x86_64-with-glibc2.41",
+    "contract_sha256": "a1ba413fdb7a009320e21f3814b9c712f11592c7ef6a8a16f72912890c7c0df5",
+    "evidence_page": "https://raw.githubusercontent.com/jquery/jquery/3.7.1/LICENSE.txt",
+    "genlayer-py": "0.19.0",
+    "genlayer-test": "0.30.0",
+    "contract_version": "1.2.0"
+  },
+  "passed": 50,
+  "failed": 0,
+  "fatal": "",
+  "checks": [
+    {
+      "section": "0. Setup",
+      "name": "the contract answers get_info as Vow",
+      "passed": true,
+      "expected": "Vow",
+      "observed": "Vow"
+    },
+    {
+      "section": "0. Setup",
+      "name": "author is funded",
+      "passed": true,
+      "expected": ">= 1008000000000000000",
+      "observed": "1999921026249999177"
+    },
+    {
+      "section": "0. Setup",
+      "name": "watcher is funded",
+      "passed": true,
+      "expected": ">= 1000400000000000000",
+      "observed": "1000400000000000000"
+    },
+    {
+      "section": "0. Setup",
+      "name": "stranger is funded",
+      "passed": true,
+      "expected": ">= 1000000000000000000",
+      "observed": "1000000000000000000"
+    },
+    {
+      "section": "0. Setup",
+      "name": "author's deposit is credited",
+      "passed": true,
+      "expected": "8000000000000000",
+      "observed": "8000000000000000"
+    },
+    {
+      "section": "0. Setup",
+      "name": "watcher's deposit is credited",
+      "passed": true,
+      "expected": "400000000000000",
+      "observed": "400000000000000"
+    },
+    {
+      "section": "1. Drafts",
+      "name": "draft gone-0101063328 recorded with its bonds",
+      "passed": true,
+      "expected": "draft",
+      "observed": "draft"
+    },
+    {
+      "section": "2. Refusals",
+      "name": "Unreachable page: activation refused",
+      "passed": true,
+      "expected": "page_unreadable or not_on_page:1",
+      "observed": "draft page_unreadable"
+    },
+    {
+      "section": "2. Refusals",
+      "name": "Unreachable page: cancelling returns the bond",
+      "passed": true,
+      "expected": "8000000000000000",
+      "observed": "8000000000000000"
+    },
+    {
+      "section": "1. Drafts",
+      "name": "draft false-0101063328 recorded with its bonds",
+      "passed": true,
+      "expected": "draft",
+      "observed": "draft"
+    },
+    {
+      "section": "2. Refusals",
+      "name": "A promise the page never made: activation refused (model-dependent)",
+      "passed": true,
+      "expected": "not_on_page:1",
+      "observed": "draft not_on_page:1"
+    },
+    {
+      "section": "2. Refusals",
+      "name": "A promise the page never made: cancelling returns the bond",
+      "passed": true,
+      "expected": "8000000000000000",
+      "observed": "8000000000000000"
+    },
+    {
+      "section": "1. Drafts",
+      "name": "draft lic-0101063328 recorded with its bonds",
+      "passed": true,
+      "expected": "draft",
+      "observed": "draft"
+    },
+    {
+      "section": "3. Activation",
+      "name": "rejected: a stranger activating",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "3. Activation",
+      "name": "the page is found to state both promises (model-dependent)",
+      "passed": true,
+      "expected": "live",
+      "observed": "live "
+    },
+    {
+      "section": "3. Activation",
+      "name": "proof 1 is a passage of the real page",
+      "passed": true,
+      "expected": "verbatim",
+      "observed": "Permission is hereby granted, free of charge, to any person "
+    },
+    {
+      "section": "3. Activation",
+      "name": "proof 1 is recorded for that exact wording",
+      "passed": true,
+      "expected": "same wording",
+      "observed": "Anyone may use, copy, modify and sell this software free of "
+    },
+    {
+      "section": "3. Activation",
+      "name": "proof 2 is a passage of the real page",
+      "passed": true,
+      "expected": "verbatim",
+      "observed": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KI"
+    },
+    {
+      "section": "3. Activation",
+      "name": "proof 2 is recorded for that exact wording",
+      "passed": true,
+      "expected": "same wording",
+      "observed": "The software is provided without warranty of any kind."
+    },
+    {
+      "section": "3. Activation",
+      "name": "a page that does not name the author is labelled unverified",
+      "passed": true,
+      "expected": "False",
+      "observed": "False"
+    },
+    {
+      "section": "3. Activation",
+      "name": "the term runs from activation",
+      "passed": true,
+      "expected": "1798788126",
+      "observed": "1798788126"
+    },
+    {
+      "section": "3. Activation",
+      "name": "rejected: the author challenging their own vow",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "3. Activation",
+      "name": "rejected: reclaiming before the term ends",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "3. Activation",
+      "name": "rejected: settling when nothing is open",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "3. Activation",
+      "name": "rejected: challenging a promise that does not exist",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "4. Kept",
+      "name": "the judges find the promise kept (model-dependent)",
+      "passed": true,
+      "expected": "standing",
+      "observed": "standing"
+    },
+    {
+      "section": "4. Kept",
+      "name": "the challenger's stake goes to the author",
+      "passed": true,
+      "expected": "(4200000000000000, 200000000000000)",
+      "observed": "(4200000000000000, 200000000000000)"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "a stronger wording waits only the cure window (model-dependent)",
+      "passed": true,
+      "expected": "about 120s",
+      "observed": "138s"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "the old wording still binds meanwhile",
+      "passed": true,
+      "expected": "unchanged",
+      "observed": "Anyone may use, copy, modify and sell this software free of "
+    },
+    {
+      "section": "5. Amendments",
+      "name": "the old proof is not offered for the new wording",
+      "passed": true,
+      "expected": "no proof",
+      "observed": "no proof"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "the unchecked wording is not reported as verified",
+      "passed": true,
+      "expected": "False",
+      "observed": "False"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "a weaker wording waits the notice window (model-dependent)",
+      "passed": true,
+      "expected": "about 86400s",
+      "observed": "86407s"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "a pending amendment can be withdrawn",
+      "passed": true,
+      "expected": "nothing pending",
+      "observed": "nothing pending"
+    },
+    {
+      "section": "5. Amendments",
+      "name": "rejected: swapping a promise for another subject (model-dependent)",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "6. Breach",
+      "name": "there is still time left in the term",
+      "passed": true,
+      "expected": "in term",
+      "observed": "in term"
+    },
+    {
+      "section": "6. Breach",
+      "name": "the judges find the page does not keep it (model-dependent)",
+      "passed": true,
+      "expected": "accused / broken",
+      "observed": "accused broken"
+    },
+    {
+      "section": "6. Breach",
+      "name": "an accused promise shows no proof",
+      "passed": true,
+      "expected": "no proof",
+      "observed": "no proof"
+    },
+    {
+      "section": "6. Breach",
+      "name": "the case is about the wording that bound then",
+      "passed": true,
+      "expected": "the stronger wording",
+      "observed": "also provide free technical support for ten years."
+    },
+    {
+      "section": "6. Breach",
+      "name": "rejected: settling inside the cure window",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "6. Breach",
+      "name": "rejected: a second challenge while one is open",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "6. Breach",
+      "name": "still not kept: the promise is broken (model-dependent)",
+      "passed": true,
+      "expected": "broken",
+      "observed": "broken"
+    },
+    {
+      "section": "6. Breach",
+      "name": "the challenger gets the stake and half the bond",
+      "passed": true,
+      "expected": "1200000000000000",
+      "observed": "1200000000000000"
+    },
+    {
+      "section": "6. Breach",
+      "name": "whoever settled gets a tenth of the bond",
+      "passed": true,
+      "expected": "200000000000000",
+      "observed": "200000000000000"
+    },
+    {
+      "section": "6. Breach",
+      "name": "the rest is burned",
+      "passed": true,
+      "expected": "800000000000000",
+      "observed": "800000000000000"
+    },
+    {
+      "section": "6. Breach",
+      "name": "rejected: challenging a broken promise",
+      "passed": true,
+      "expected": "a revert that changes nothing",
+      "observed": "FINISHED_WITH_ERROR, state unchanged"
+    },
+    {
+      "section": "7. Term",
+      "name": "the author gets back exactly the unslashed bonds",
+      "passed": true,
+      "expected": "6200000000000000",
+      "observed": "6200000000000000"
+    },
+    {
+      "section": "8. Withdrawals",
+      "name": "author receives the credit, less at most the fee",
+      "passed": true,
+      "expected": "6200000000000000",
+      "observed": "-126305000000823"
+    },
+    {
+      "section": "8. Withdrawals",
+      "name": "watcher receives the credit, less at most the fee",
+      "passed": true,
+      "expected": "1200000000000000",
+      "observed": "-126305000000823"
+    },
+    {
+      "section": "8. Withdrawals",
+      "name": "stranger receives the credit, less at most the fee",
+      "passed": true,
+      "expected": "200000000000000",
+      "observed": "73694999998942"
+    },
+    {
+      "section": "8. Withdrawals",
+      "name": "the contract is solvent",
+      "passed": true,
+      "expected": "True",
+      "observed": "accounted 800000000000000 <= balance 800000000000000"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "author deposits",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "deposit",
+      "tx_hash": "0xefcbb7d1dfc56e3a9c49fc570dd887ea62ff71f1b044ad7018197d26325031b6",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 39.5,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xefcbb7d1dfc56e3a9c49fc570dd887ea62ff71f1b044ad7018197d26325031b6"
+    },
+    {
+      "label": "watcher deposits",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "deposit",
+      "tx_hash": "0x3d5fc1baf4824640f9e07aa2fb0e133378a7f90f196898bbaeedd24f4495b847",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 35.6,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x3d5fc1baf4824640f9e07aa2fb0e133378a7f90f196898bbaeedd24f4495b847"
+    },
+    {
+      "label": "draft gone-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "create_vow",
+      "tx_hash": "0xae943e9598184ca50614e0af4ea5389c8b4e3bd0616faad8ee06156621ef8ad0",
+      "status": "",
+      "result": "SUBMISSION_ERROR",
+      "seconds": 32.3,
+      "expected": "success",
+      "note": "GenLayerError: eth_getTransactionByHash returned invalid JSON: Expecting value: line 1 column 1 (char 0). Response content: <!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n\n<title>genlayer.com | 502: Bad gateway</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" ...",
+      "link": "https://explorer-studio.genlayer.com/tx/0xae943e9598184ca50614e0af4ea5389c8b4e3bd0616faad8ee06156621ef8ad0"
+    },
+    {
+      "label": "activate gone-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "activate",
+      "tx_hash": "0xb9bc06ef9cf5dd0ba637ab3bb1c109f377e32c8b2d4b8e44fffb7c209c2be3f9",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 39.5,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xb9bc06ef9cf5dd0ba637ab3bb1c109f377e32c8b2d4b8e44fffb7c209c2be3f9"
+    },
+    {
+      "label": "cancel gone-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "cancel_vow",
+      "tx_hash": "0x2e5ea8ab5fce65aae49628d5db67977a990f7edced8e53dc3fcd9ca6833d211d",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 39.3,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x2e5ea8ab5fce65aae49628d5db67977a990f7edced8e53dc3fcd9ca6833d211d"
+    },
+    {
+      "label": "draft false-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "create_vow",
+      "tx_hash": "0xdb2030c7e310be498352c1939ce81f182eaa78371278020b4d3e229aed78a48e",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 35.6,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xdb2030c7e310be498352c1939ce81f182eaa78371278020b4d3e229aed78a48e"
+    },
+    {
+      "label": "activate false-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "activate",
+      "tx_hash": "0xbd5acf607a3ca3de22dc146e51d4c53b5d8da27e19881a347f9094296b0d7097",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 56.8,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xbd5acf607a3ca3de22dc146e51d4c53b5d8da27e19881a347f9094296b0d7097"
+    },
+    {
+      "label": "cancel false-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "cancel_vow",
+      "tx_hash": "0x250a21d70eff381f6f063d4271ee5dca03d11fcdad1bb44beabbfab7c9013ce9",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 39.6,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x250a21d70eff381f6f063d4271ee5dca03d11fcdad1bb44beabbfab7c9013ce9"
+    },
+    {
+      "label": "draft lic-0101063328",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "create_vow",
+      "tx_hash": "0xb667ebb360dbe15684685c6f48a2c613ef33a3a8d5b75453d35ee77d0a969c85",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 43.6,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xb667ebb360dbe15684685c6f48a2c613ef33a3a8d5b75453d35ee77d0a969c85"
+    },
+    {
+      "label": "a stranger activating",
+      "account": "0x001e4eE3B86D2Ac0BEF8f786874092A5911b5a10",
+      "function": "activate",
+      "tx_hash": "0x7fa07288143258b62f5179de3f9dfd54ee00badb10e1f30e2df99c99e06472c4",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 41.2,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x7fa07288143258b62f5179de3f9dfd54ee00badb10e1f30e2df99c99e06472c4"
+    },
+    {
+      "label": "activate the license vow",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "activate",
+      "tx_hash": "0xe54617afbccecaa675c00e5b6942a1b14caaf37966d1b03ce544e1424d7a3a05",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 147.4,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xe54617afbccecaa675c00e5b6942a1b14caaf37966d1b03ce544e1424d7a3a05"
+    },
+    {
+      "label": "the author challenging their own vow",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "challenge",
+      "tx_hash": "0x9ece63e210918c20f4080f74e6babd569ea4b61c9b2b7494bee609442cbdfa12",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 38.0,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x9ece63e210918c20f4080f74e6babd569ea4b61c9b2b7494bee609442cbdfa12"
+    },
+    {
+      "label": "reclaiming before the term ends",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "reclaim",
+      "tx_hash": "0x41870e9e449a8dd4bf3e62a7601b923efc06b56414382103c5925710882577ef",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 38.9,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x41870e9e449a8dd4bf3e62a7601b923efc06b56414382103c5925710882577ef"
+    },
+    {
+      "label": "settling when nothing is open",
+      "account": "0x001e4eE3B86D2Ac0BEF8f786874092A5911b5a10",
+      "function": "settle",
+      "tx_hash": "0xc12b4545a623595b9e903169f3acd15da23ddb6f417b6befca4d260f387af89f",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 50.7,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xc12b4545a623595b9e903169f3acd15da23ddb6f417b6befca4d260f387af89f"
+    },
+    {
+      "label": "challenging a promise that does not exist",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "challenge",
+      "tx_hash": "0x1da65183c713f33c2be40664f0aca470dc516acb0beffc8e3303cc78fb1f62b6",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 48.5,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x1da65183c713f33c2be40664f0aca470dc516acb0beffc8e3303cc78fb1f62b6"
+    },
+    {
+      "label": "challenge a kept promise",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "challenge",
+      "tx_hash": "0x6a3cb5c73a6e000e33ed2a51e4188c0c525925188cef3061d62de276989349fb",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 74.9,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x6a3cb5c73a6e000e33ed2a51e4188c0c525925188cef3061d62de276989349fb"
+    },
+    {
+      "label": "strengthen promise 1",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "amend",
+      "tx_hash": "0x6b61026654680a3677b7e922dc668cf6320f1bbea287d38b45295b645eae0f8c",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 76.5,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x6b61026654680a3677b7e922dc668cf6320f1bbea287d38b45295b645eae0f8c"
+    },
+    {
+      "label": "weaken promise 2",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "amend",
+      "tx_hash": "0x98aca3f4dc129711f4447d9eea4492111de95f28b60b2686b3395e69a20aa285",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 43.9,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x98aca3f4dc129711f4447d9eea4492111de95f28b60b2686b3395e69a20aa285"
+    },
+    {
+      "label": "withdraw the weaker wording",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "amend",
+      "tx_hash": "0xdbdab4938de1383fdf7e64c3829176d93fdd1951715f7bbd95102ceaa8e693d8",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 39.7,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xdbdab4938de1383fdf7e64c3829176d93fdd1951715f7bbd95102ceaa8e693d8"
+    },
+    {
+      "label": "swapping a promise for another subject (model-dependent)",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "amend",
+      "tx_hash": "0xf437f46a37d1e039d00b8b4158e37bc371fb5e6a7b54e5ddf6cdc74c084968e9",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 45.7,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xf437f46a37d1e039d00b8b4158e37bc371fb5e6a7b54e5ddf6cdc74c084968e9"
+    },
+    {
+      "label": "challenge the unmet wording",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "challenge",
+      "tx_hash": "0x608411f9603446c1d126d7d96d7d85fa6b656c503017b26ebc6258a558ff164c",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 98.8,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x608411f9603446c1d126d7d96d7d85fa6b656c503017b26ebc6258a558ff164c"
+    },
+    {
+      "label": "settling inside the cure window",
+      "account": "0x001e4eE3B86D2Ac0BEF8f786874092A5911b5a10",
+      "function": "settle",
+      "tx_hash": "0xf6b3157db0b21ae1349db1e488f3e9947d858d6ecccaaa3c4ecacb96fafb76a2",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 47.5,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xf6b3157db0b21ae1349db1e488f3e9947d858d6ecccaaa3c4ecacb96fafb76a2"
+    },
+    {
+      "label": "a second challenge while one is open",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "challenge",
+      "tx_hash": "0x1fb9bf58137ce1124ca95ef69e3102e2947030ee7d94bc5bf6727139d8dccb03",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 42.0,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x1fb9bf58137ce1124ca95ef69e3102e2947030ee7d94bc5bf6727139d8dccb03"
+    },
+    {
+      "label": "settle the breach",
+      "account": "0x001e4eE3B86D2Ac0BEF8f786874092A5911b5a10",
+      "function": "settle",
+      "tx_hash": "0x252c38ced6e7b70c385ae8680d18d597d9cbf8dcafa98500730e791e19def049",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 70.0,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x252c38ced6e7b70c385ae8680d18d597d9cbf8dcafa98500730e791e19def049"
+    },
+    {
+      "label": "challenging a broken promise",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "challenge",
+      "tx_hash": "0x7fb5ebdd247bc51ab8b43ac2b917b66db44c3b4c0a5be699425b2c109f22edbc",
+      "status": "",
+      "result": "FINISHED_WITH_ERROR",
+      "seconds": 37.6,
+      "expected": "revert",
+      "note": "consensus=MAJORITY_AGREE; leader=ERROR, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x7fb5ebdd247bc51ab8b43ac2b917b66db44c3b4c0a5be699425b2c109f22edbc"
+    },
+    {
+      "label": "reclaim the remaining bonds",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "reclaim",
+      "tx_hash": "0x02f68de823360a60417d3cb6c1c46cf4f4a90d30b1715662a5e999c52516dd31",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 121.9,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x02f68de823360a60417d3cb6c1c46cf4f4a90d30b1715662a5e999c52516dd31"
+    },
+    {
+      "label": "author withdraws",
+      "account": "0x6730Aff80c3ed21826BC5d8CCAA379556C5cA957",
+      "function": "withdraw",
+      "tx_hash": "0x1eb06b94c4e175089d40e271ef9a4bd50f0b00207a597c4cc0ef5fb408089884",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 63.3,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x1eb06b94c4e175089d40e271ef9a4bd50f0b00207a597c4cc0ef5fb408089884"
+    },
+    {
+      "label": "watcher withdraws",
+      "account": "0xce4e7F7b7EC2a93DEd572004F49629DDa4ADC83B",
+      "function": "withdraw",
+      "tx_hash": "0x1cf0eb5547837172101d7c872138c36e5de20a537f7ba7590bec68e3a2d9249d",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 83.8,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0x1cf0eb5547837172101d7c872138c36e5de20a537f7ba7590bec68e3a2d9249d"
+    },
+    {
+      "label": "stranger withdraws",
+      "account": "0x001e4eE3B86D2Ac0BEF8f786874092A5911b5a10",
+      "function": "withdraw",
+      "tx_hash": "0xda293b0dd4f09b4a45080d656878715173a75950e71c993b845934b3c2ee972a",
+      "status": "",
+      "result": "FINISHED_WITH_RETURN",
+      "seconds": 139.4,
+      "expected": "success",
+      "note": "consensus=MAJORITY_AGREE; leader=SUCCESS, top=-",
+      "link": "https://explorer-studio.genlayer.com/tx/0xda293b0dd4f09b4a45080d656878715173a75950e71c993b845934b3c2ee972a"
+    }
+  ],
+  "verdicts": [
+    {
+      "step": "activation of unreachable page",
+      "outcome": "page_unreadable",
+      "proof": ""
+    },
+    {
+      "step": "activation of a promise the page never made",
+      "outcome": "not_on_page:1",
+      "proof": ""
+    },
+    {
+      "step": "activation, promise 1",
+      "outcome": "stated",
+      "proof": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software."
+    },
+    {
+      "step": "activation, promise 2",
+      "outcome": "stated",
+      "proof": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT."
+    },
+    {
+      "step": "challenge of the warranty promise",
+      "outcome": "kept",
+      "proof": "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,"
+    },
+    {
+      "step": "challenge of the ten-year support wording",
+      "outcome": "broken",
+      "proof": ""
+    },
+    {
+      "step": "settlement",
+      "outcome": "broken",
+      "proof": ""
+    }
+  ]
+}

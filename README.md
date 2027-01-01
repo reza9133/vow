@@ -214,6 +214,8 @@ tests/direct/             Direct Mode tests
 
 ## Live deployment and web app
 
-Studionet contract: [`0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E`](https://explorer-studio.genlayer.com/address/0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E)
+Studionet contract: [`0xEcad69c16e010801732377278c4A2fe6b4885D53`](https://explorer-studio.genlayer.com/address/0xEcad69c16e010801732377278c4A2fe6b4885D53)
+
+Live E2E report (v1.2.0): [`reports/live-e2e-20270101T072926Z.md`](reports/live-e2e-20270101T072926Z.md) (`50/50` checks passed).
 
 The React frontend is in `web/` (see `web/README.md`). Cloudflare Pages: root directory `web`, build command `npm run build`, output `dist`.

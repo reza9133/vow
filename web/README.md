@@ -1,6 +1,6 @@
 # Vow
 
-React + Vite + three.js frontend for the Vow contract `0x3B1929Ab099C00Ca71BA0b2c92F773a5b0A2365E` on GenLayer Studionet.
+React + Vite + three.js frontend for the Vow contract `0xEcad69c16e010801732377278c4A2fe6b4885D53` on GenLayer Studionet.
 
 Node 22 or 24. `.node-version` is set to 24.
 
