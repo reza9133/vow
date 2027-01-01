@@ -9,9 +9,10 @@ The judges read a real page: the MIT license of jQuery at a fixed release tag. T
 * refuses a vow on an unreachable page and a vow whose promise is not on the page;
 * activates a vow with two promises the license really makes, checking the quoted proof off-chain;
 * challenges a promise that is kept (the stake goes to the author);
-* rewords promises: a stronger wording and a weaker one get different delays, one is withdrawn;
+* rewords promises: a stronger wording and a weaker one get different delays, one is withdrawn,
+  and swapping a promise for another subject is rejected;
 * once the stronger wording binds, the page does not say it: challenge, cure window, slash
-  (half of the bond to the challenger, half burned);
+  (half of the bond to the challenger, a tenth to whoever settles, the rest burned);
 * lets the term end, reclaims the untouched bond and withdraws every balance.
 
 Calls that must be rejected are fired along the way. Everything asserted is read back from the
@@ -50,7 +51,7 @@ GONE_URL = "https://vow-e2e-no-such-host.example/terms"
 BOND = 2 * 10**15
 STAKE = 2 * 10**14
 CURE_SECONDS = 120
-NOTICE_SECONDS = 600
+NOTICE_SECONDS = 24 * 60 * 60        # the contract's minimum; the run never waits for it
 MIN_TERM_SECONDS = 900
 
 PROMISE_USE = ("Anyone may use, copy, modify and sell this software free of charge, provided "
@@ -61,6 +62,8 @@ STRONGER = (PROMISE_USE[:-1]
             + ", and the authors will also provide free technical support for ten years.")
 WEAKER = ("The software is provided without warranty of any kind, and the authors may revoke "
           "this license at any time without notice.")
+
+SWAPPED = "The project website is painted in a cheerful shade of blue."
 
 BALANCE_SETTLE_SECONDS = 60
 MODEL = " (model-dependent)"
@@ -220,6 +223,11 @@ class Run:
             self.check(section, f"proof {promise['number']} is a passage of the real page",
                        comparable(promise["proof"]).strip(" \"'.") in page, "verbatim",
                        promise["proof"][:60])
+            self.check(section, f"proof {promise['number']} is recorded for that exact wording",
+                       promise["proven_wording"] == promise["text"], "same wording",
+                       promise["proven_wording"][:60])
+        self.check(section, "a page that does not name the author is labelled unverified",
+                   vow["owner_verified"] is False, False, vow["owner_verified"])
         self.check(section, "the term runs from activation",
                    vow["expires_at"] == vow["activated_at"] + self.term,
                    vow["activated_at"] + self.term, vow["expires_at"])
@@ -263,6 +271,13 @@ class Run:
                    f"about {CURE_SECONDS}s", f"{delay}s")
         self.check(section, "the old wording still binds meanwhile", promise["text"] == PROMISE_USE,
                    "unchanged", promise["text"][:60])
+        if promise["pending_text"] == STRONGER:
+            later = self.chain.read("check_promise", [vow_id, 1, promise["pending_at"]])
+            self.check(section, "the old proof is not offered for the new wording",
+                       later["wording"] == STRONGER and later["proof"] == "", "no proof",
+                       later["proof"][:60] or "no proof")
+            self.check(section, "the unchecked wording is not reported as verified",
+                       later["verified"] is False, False, later["verified"])
         if self.promise(2)["status"] != "standing":
             return
         sent = self.chain.now()
@@ -279,6 +294,8 @@ class Run:
             self.check(section, "a pending amendment can be withdrawn",
                        self.promise(2)["pending_text"] == "", "nothing pending",
                        self.promise(2)["pending_text"][:40] or "nothing pending")
+        self.rejected(section, "swapping a promise for another subject" + MODEL, "author",
+                      "amend", [vow_id, 2, SWAPPED], vow_id)
 
     def breach(self):
         section = "6. Breach"
@@ -293,7 +310,8 @@ class Run:
                           "expired: run again with a larger --term-seconds"
                           if self.chain.now() >= self.vow(vow_id)["expires_at"] else "in term"):
             return
-        watcher, burned = self.credit("watcher"), int(self.books()["total_burned"])
+        watcher, stranger = self.credit("watcher"), self.credit("stranger")
+        burned = int(self.books()["total_burned"])
         self.act("challenge the unmet wording", "watcher", "challenge", [vow_id, 1],
                  lambda: self.promise(1)["challenges"] >= 1)
         promise = self.promise(1)
@@ -302,6 +320,8 @@ class Run:
                           promise["status"] == "accused" and promise["finding"] == "broken",
                           "accused / broken", f"{promise['status']} {promise['finding']}"):
             return
+        self.check(section, "an accused promise shows no proof", promise["proof"] == "",
+                   "no proof", promise["proof"][:60] or "no proof")
         self.check(section, "the case is about the wording that bound then",
                    promise["charged_text"] == STRONGER, "the stronger wording",
                    promise["charged_text"][-50:])
@@ -318,13 +338,16 @@ class Run:
         if not self.check(section, "still not kept: the promise is broken" + MODEL,
                           promise["status"] == "broken", "broken", promise["status"]):
             return
-        bounty = BOND // 2
+        bounty, fee = BOND // 2, BOND // 10
         self.check(section, "the challenger gets the stake and half the bond",
                    self.credit("watcher") == watcher + bounty, watcher + bounty,
                    self.credit("watcher"))
-        self.check(section, "the other half is burned",
-                   int(self.books()["total_burned"]) - burned == BOND - bounty, BOND - bounty,
-                   int(self.books()["total_burned"]) - burned)
+        self.check(section, "whoever settled gets a tenth of the bond",
+                   self.credit("stranger") == stranger + fee, stranger + fee,
+                   self.credit("stranger"))
+        self.check(section, "the rest is burned",
+                   int(self.books()["total_burned"]) - burned == BOND - bounty - fee,
+                   BOND - bounty - fee, int(self.books()["total_burned"]) - burned)
         self.rejected(section, "challenging a broken promise", "watcher", "challenge",
                       [vow_id, 1], vow_id)
 
@@ -349,7 +372,7 @@ class Run:
 
     def withdrawals(self):
         section = "8. Withdrawals"
-        for name in ("author", "watcher"):
+        for name in ("author", "watcher", "stranger"):
             owed = self.credit(name)
             if not owed:
                 continue

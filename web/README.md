@@ -13,4 +13,6 @@ Node 22 or 24. `.node-version` is set to 24.
 
 Routes use the URL hash, so no redirect rules are needed. The demo video was recorded with sample data and a simulated wallet.
 
-Studionet requires a fee deposit on every write; `src/lib.js` estimates it. `node fee.test.mjs` checks this offline with a fake RPC.
+Studionet requires a fee deposit on every write; `src/lib.js` estimates it.
+
+After redeploying the contract, change `ADDR` in `src/lib.js` (the docs page reads it from there). `node fee.test.mjs` checks this offline with a fake RPC.

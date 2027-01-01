@@ -13,11 +13,12 @@ NOW_TS = int(datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc).timestamp())
 DAY = 24 * 60 * 60
 
 BOND = 4 * 10**15
-STAKE = 5 * 10**14
+STAKE = 4 * 10**14
 CURE = 600
-NOTICE = 1800
+NOTICE = 2 * DAY
 TERM = 30 * DAY
-DECISION = 3 * DAY
+GRACE = DAY
+LAPSE = 30 * DAY
 
 URL = "https://shop.example.com/terms"
 QUOTES = [
@@ -32,7 +33,8 @@ PROMISES = [
 
 VERIFY = r"TASK: VERIFY PROMISES"
 CHECK = r"TASK: CHECK ONE PROMISE"
-COMPARE = r"TASK: COMPARE TWO WORDINGS"
+COMPARE = r"TASK: COMPARE WORDINGS OF A PROMISE"
+AUDIT = r"TASK: AUDIT PROOF PASSAGES"
 
 
 def at(ts):
@@ -50,10 +52,20 @@ def verify_answer(stated=(True, True), quotes=None, manipulation=False):
                        "manipulation": manipulation})
 
 
-def check_answer(verdict="kept", quote=None, manipulation=False):
+def check_answer(verdict="kept", quote=None):
     if quote is None:
         quote = QUOTES[0] if verdict == "kept" else ""
-    return json.dumps({"verdict": verdict, "quote": quote, "manipulation": manipulation})
+    return json.dumps({"verdict": verdict, "quote": quote})
+
+
+def audit_answer(*supports):
+    return json.dumps({"supports": list(supports)})
+
+
+def accept_audits(vm):
+    """An auditor that accepts every passage, whatever the number of pairs."""
+    for count in range(1, 6):
+        vm.mock_llm(rf"(?s){AUDIT}.*with {count} entries", audit_answer(*[True] * count))
 
 
 def compare_answer(verdict="stronger", manipulation=False):
@@ -74,7 +86,7 @@ class World:
         self.serve()
 
     # -------------------------------------------------------------- the outside
-    def serve(self, page=..., verify=None, check=None, compare=None):
+    def serve(self, page=..., verify=None, check=None, compare=None, audit=None):
         """(Re)install the page and model answers. ``page=None`` makes the fetch fail."""
         if page is not ...:
             self.page = page
@@ -86,6 +98,10 @@ class World:
             self.vm.mock_web(r"example\.com", {"method": "GET", "status": 200, "body": self.page})
         for pattern, value in self.answers.items():
             self.vm.mock_llm(pattern, value)
+        if audit is None:          # an explicit audit answer lasts until the next serve()
+            accept_audits(self.vm)
+        else:
+            self.vm.mock_llm(AUDIT, audit)
 
     def warp(self, ts):
         self.now = ts

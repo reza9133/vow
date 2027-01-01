@@ -11,7 +11,8 @@ import random
 import pytest
 
 from tests.direct.support import (
-    BOND, DAY, DECISION, PAGE, PROMISES, STAKE, check_answer, compare_answer, verify_answer,
+    BOND, DAY, GRACE, LAPSE, PAGE, PROMISES, QUOTES, STAKE, addr, check_answer, compare_answer,
+    verify_answer,
 )
 
 SEEDS = int(os.environ.get("VOW_FUZZ_SEEDS", "8"))
@@ -32,15 +33,18 @@ WORDINGS = [
 
 
 def randomise_outside(rng, world):
-    page = rng.choice([PAGE] * 12 + [None, "404"])
+    dropped = PAGE.replace(QUOTES[0], "All sales are final.")
+    page = rng.choice([PAGE] * 9 + [dropped] * 4
+                      + [None, "404", PAGE + " vow-owner:" + addr(world.author)])
     verify = rng.choice([verify_answer()] * 8 + [verify_answer((True, False)), "garbage",
                                                  verify_answer(manipulation=True)])
     check = rng.choice(
         [check_answer("kept")] * 4 + [check_answer("broken")] * 4
-        + [check_answer("unreadable"), check_answer("kept", manipulation=True), "garbage",
+        + [check_answer("unreadable"), "garbage",
            check_answer("kept", quote="Invented passage, not on the page.")])
     compare = rng.choice([compare_answer("stronger")] * 3 + [compare_answer("weaker")] * 3
-                         + [compare_answer("weaker", manipulation=True), "garbage"])
+                         + [compare_answer("weaker", manipulation=True),
+                            compare_answer("unrelated"), "garbage"])
     world.serve(page=page, verify=verify, check=check, compare=compare)
 
 
@@ -71,6 +75,10 @@ def check_state(world, before, after):
             accused = promise["status"] == "accused"
             assert bool(promise["challenger"]) == accused == (promise["stake_wei"] > 0)
             assert bool(promise["pending_text"]) == (promise["pending_at"] > 0)
+            assert bool(promise["proof"]) == bool(promise["proven_wording"])
+            assert accused or promise["proof_lost"] is False
+            if promise["status"] != "standing":
+                assert promise["proof"] == ""
             assert 0 <= promise["bond_wei"] <= BOND
             if promise["status"] == "broken" or vow["status"] == "closed":
                 assert promise["bond_wei"] == 0
@@ -80,13 +88,28 @@ def check_state(world, before, after):
                     assert promise["charged_text"] == was["charged_text"]
 
 
+def check_slash(world, before, after, settler, was):
+    """A slashed bond goes half to the challenger, a tenth to a settler who is not the author."""
+    bond, stake = was["bond_wei"], was["stake_wei"]
+    fee = 0 if settler == world.author else bond // 10
+    expected = list(before["credits"])
+    for index, who in enumerate(world.actors[:4]):
+        if addr(who) == was["challenger"]:
+            expected[index] += stake + bond // 2
+        if who == settler:
+            expected[index] += fee
+    assert after["credits"] == expected
+    assert (after["books"]["total_burned"] - before["books"]["total_burned"]
+            == bond - bond // 2 - fee)
+
+
 def pick(rng, world, state):
     live = [n for n in world.vows if state["vows"][n]["status"] != "closed"]
     if not live or (len(world.vows) < 12 and rng.random() < 0.06):
         name = f"vow-{len(world.vows)}"
         return "create_vow", name, world.author, (
             name, "Terms", "https://shop.example.com/terms", "\n".join(PROMISES), BOND, STAKE,
-            rng.choice([120, 600]), rng.choice([600, 1800]), rng.choice([3600, 30 * DAY]))
+            rng.choice([120, 600]), rng.choice([DAY, 2 * DAY]), rng.choice([3600, 200 * DAY, 365 * DAY]))
     name = rng.choice(world.vows if rng.random() < 0.05 else live)
     vow = state["vows"][name]
     number = rng.choice([1, 2])
@@ -95,24 +118,29 @@ def pick(rng, world, state):
         method = rng.choice(["activate"] * 8 + ["cancel_vow", "challenge", "reclaim"])
     else:
         method = rng.choice(["challenge"] * 8 + ["settle"] * 6 + ["amend"] * 4
-                            + ["reclaim", "activate", "cancel_vow", "withdraw"])
-    if method == "settle" and accused:
+                            + ["drop_case", "reclaim", "activate", "cancel_vow", "withdraw"])
+    if method in ("settle", "drop_case") and accused:
         number = rng.choice(accused)
     who = world.author if method in ("activate", "cancel_vow", "amend", "reclaim") else (
         rng.choice([world.watcher, world.watcher2, world.stranger]))
+    if method in ("settle", "drop_case") and rng.random() < 0.15:
+        who = world.author
     if rng.random() < 0.08:
         who = rng.choice(world.actors[:4])
     args = {"challenge": (name, number), "settle": (name, number), "withdraw": (),
+            "drop_case": (name, number),
             "amend": (name, number, rng.choice(WORDINGS))}.get(method, (name,))
     return method, name, who, args
 
 
 def advance(rng, world, state, method, name, args):
     vow = state["vows"].get(name)
-    if vow and method == "settle" and rng.random() < 0.7:
+    if vow and method in ("settle", "drop_case") and rng.random() < 0.7:
         due = vow["promises"][args[1] - 1]["cure_until"]
-        if rng.random() < 0.15:
-            due += DECISION
+        if method == "drop_case":
+            due += LAPSE
+        elif rng.random() < 0.3:
+            due += GRACE
         if due > world.now:
             world.warp(due + rng.choice([-1, 0, 0, 1]))
     elif vow and method == "reclaim" and vow["expires_at"] > world.now and rng.random() < 0.5:
@@ -149,6 +177,9 @@ def test_random_play_keeps_every_invariant(world, direct_vm, seed):
             now = after["vows"][name]["promises"][args[1] - 1]
             REACHED["settled:" + now["status"]] += 1
             REACHED["finder"] += now["bond_wei"] not in (0, was["bond_wei"])
+            if now["status"] == "broken":
+                REACHED["settled_by_author"] += who == world.author
+                check_slash(world, state, after, who, was)
         REACHED[method] += 1
         state = after
 
@@ -173,6 +204,6 @@ def test_random_play_keeps_every_invariant(world, direct_vm, seed):
 def test_the_random_play_reached_every_path():
     if SEEDS < 8 or STEPS < 250 or not REACHED:
         pytest.skip("coverage is asserted on the full default run")
-    for mark in ("activate", "cancel_vow", "challenge", "settle", "amend", "reclaim", "withdraw",
-                 "settled:standing", "settled:broken", "finder"):
+    for mark in ("activate", "cancel_vow", "challenge", "settle", "drop_case", "amend", "reclaim",
+                 "withdraw", "settled:standing", "settled:broken", "finder", "settled_by_author"):
         assert REACHED[mark] > 0, f"{mark} never happened: {dict(REACHED)}"

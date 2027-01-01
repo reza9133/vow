@@ -97,6 +97,8 @@ def sensible_model(vm):
                 s.check_answer("kept", quote=P_WARRANTY))
     vm.mock_llm(r"(?s)TASK: COMPARE.*ten years", s.compare_answer("stronger"))
     vm.mock_llm(r"(?s)TASK: COMPARE.*revoke", s.compare_answer("weaker"))
+    vm.mock_llm(r"(?s)TASK: COMPARE.*shade of blue", s.compare_answer("unrelated"))
+    s.accept_audits(vm)
 
 
 @pytest.fixture
@@ -131,10 +133,11 @@ def test_the_whole_live_run_passes(harness):
     code, report, chain = run_live(harness)
     assert failed(report) == [] and report["fatal"] == "", report["fatal"]
     assert code == 0 and report["passed"] >= 40
-    assert sum(t["expected"] == "revert" for t in report["transactions"]) == 8
+    assert sum(t["expected"] == "revert" for t in report["transactions"]) == 9
     books = harness[1].get_accounting()
     assert books["total_bonds"] == books["total_stakes"] == books["total_credits"] == 0
-    assert books["total_burned"] == live.BOND // 2 == books["contract_balance"]
+    burned = live.BOND - live.BOND // 2 - live.BOND // 10
+    assert books["total_burned"] == burned == books["contract_balance"]
 
 
 @pytest.mark.parametrize("answers", ["lenient", "broken"])

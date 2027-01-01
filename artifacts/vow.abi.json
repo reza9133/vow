@@ -134,6 +134,22 @@
       "ret": "int",
       "payable": true
     },
+    "drop_case": {
+      "params": [
+        [
+          "vow_id",
+          "string"
+        ],
+        [
+          "number",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "null",
+      "payable": false
+    },
     "get_accounting": {
       "params": [],
       "kwparams": {},
